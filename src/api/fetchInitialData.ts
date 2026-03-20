@@ -1,7 +1,7 @@
 import fetchAAStateVars from "@/api/fetchAAStateVars";
 import type { IState } from "@/interfaces/aa.interface";
 
-const factoryAAs = ["OQLU4HOAIVJ32SDVBJA6AKD52OVTHAOF", "MODBFVX2J2TRPQUK7XFTFQK73AB64NF3"];
+const factoryAAs = ["2LSGVHLZ5PNURPMIPNYHB4K5IPP2K3SJ", "OQLU4HOAIVJ32SDVBJA6AKD52OVTHAOF", "MODBFVX2J2TRPQUK7XFTFQK73AB64NF3"];
 
 export default async function fetchInitialData(): Promise<{
   factory: IState;
