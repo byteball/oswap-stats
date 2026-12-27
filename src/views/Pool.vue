@@ -6,6 +6,7 @@ import { createChart } from "lightweight-charts";
 import { DateTime } from "luxon";
 import { getVolumeInUSDHelper } from "@/helpers/volumeInUSD.helper";
 import Pool from "@/helpers/PoolHelper";
+import { formatApy } from "@/helpers/formatApy";
 import fetchCandlesForLast60Days from "@/api/fetchCandlesForLast60Days";
 import fetchBalancesForLast60Days from "@/api/fetchBalancesForLast60Days";
 import fetchAAHistory from "@/api/fetchAAHistory";
@@ -724,23 +725,23 @@ onUnmounted(() => {
               </a-tooltip>
             </div>
             <div class="contentInBlock">
-              <div> {{ apy7d[pool.address].apy }}% </div>
+              <div> {{ formatApy(apy7d[pool.address].apy) }} </div>
               <div v-if="miningApy.data[pool.address] || poolFarmingAPY" class="mining-pool-apy">
-                <span v-if="miningApy.data[pool.address] && miningApy.data[pool.address] > poolFarmingAPY">+{{ miningApy.data[pool.address].toLocaleString(undefined, {maximumFractionDigits: 18}) }}%</span>
+                <span v-if="miningApy.data[pool.address] && miningApy.data[pool.address] > poolFarmingAPY">+{{ formatApy(miningApy.data[pool.address]) }}</span>
                 <span v-else-if="poolFarmingAPY">
-                  +{{ poolFarmingAPY.toLocaleString(undefined, {maximumFractionDigits: 18}) }}%
+                  +{{ formatApy(poolFarmingAPY) }}
                 </span>{{ " " }}
                 <a-tooltip>
                   <template #title>
                     Liquidity mining rewards <br/>
                     <span v-if="miningApy.data[pool.address]">
-                      {{miningApy.data[pool.address].toLocaleString(undefined, {maximumFractionDigits: 18})}}% from <a href="https://liquidity.obyte.org" target="_blank">liquidity.obyte.org</a>
+                      {{ formatApy(miningApy.data[pool.address], true) }} from <a href="https://liquidity.obyte.org" target="_blank">liquidity.obyte.org</a>
                     </span>
                     <span v-if="miningApy.data[pool.address] && poolFarmingAPY">
-                      or
+                      <br />or&nbsp;
                     </span>
                     <span v-if="poolFarmingAPY">
-                      {{ poolFarmingAPY.toLocaleString(undefined, {maximumFractionDigits: 18}) }}% from <a href="https://token.oswap.io/farming" target="_blank">token.oswap.io</a>
+                      {{ formatApy(poolFarmingAPY, true) }} from <a href="https://token.oswap.io/farming" target="_blank">token.oswap.io</a>
                     </span>
                   </template>
                   <InfoCircleOutlined />

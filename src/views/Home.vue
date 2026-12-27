@@ -3,6 +3,7 @@ import { computed, type ComputedRef, ref, onMounted, h, watch} from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { useMainStore } from "@/stores/main";
 import Pool from "@/helpers/PoolHelper";
+import { formatApy } from "@/helpers/formatApy";
 import type { ITickers } from "@/interfaces/tickers.interface";
 import Menu from "@/components/Menu.vue";
 import AssetIcon from "@/components/AssetIcon.vue";
@@ -359,30 +360,30 @@ watch(
         <template #TVL="{ text }">${{ text }}</template>
         <template #APY="{ text }">
         <div v-if="text.poolMiningApy !== 0 || text.poolFarmingApy" class="apy-block">
-          <div>{{ text.apy7d.toLocaleString(undefined, {maximumFractionDigits: 18}) }}%</div>
+          <div>{{ formatApy(text.apy7d) }}</div>
           <div class="mining-pool-apy">
-            <span v-if="text.poolMiningApy && text.poolMiningApy > text.poolFarmingApy">+{{ text.poolMiningApy.toLocaleString(undefined, {maximumFractionDigits: 18}) }}%</span>
+            <span v-if="text.poolMiningApy && text.poolMiningApy > text.poolFarmingApy">+{{ formatApy(text.poolMiningApy) }}</span>
             <span v-else-if="text.poolFarmingApy">
-              +{{ text.poolFarmingApy.toLocaleString(undefined, {maximumFractionDigits: 18}) }}%
+              +{{ formatApy(text.poolFarmingApy) }}
             </span>{{ " " }}
             <a-tooltip>
               <template #title>
                 Liquidity mining rewards <br/>
                 <span v-if="text.poolMiningApy">
-                  {{ text.poolMiningApy.toLocaleString(undefined, {maximumFractionDigits: 18}) }}% from <a href="https://liquidity.obyte.org" target="_blank">liquidity.obyte.org</a>
+                  {{ formatApy(text.poolMiningApy, true) }} from <a href="https://liquidity.obyte.org" target="_blank">liquidity.obyte.org</a>
                 </span>
                 <span v-if="text.poolMiningApy && text.poolFarmingApy">
-                  or
+                  <br />or&nbsp;
                 </span>
                 <span v-if="text.poolFarmingApy">
-                  {{ text.poolFarmingApy.toLocaleString(undefined, {maximumFractionDigits: 18}) }}% from <a href="https://token.oswap.io/farming" target="_blank">token.oswap.io</a>
+                  {{ formatApy(text.poolFarmingApy, true) }} from <a href="https://token.oswap.io/farming" target="_blank">token.oswap.io</a>
                 </span>
               </template>
               <InfoCircleOutlined />
             </a-tooltip>
           </div>
         </div>
-        <div v-else class="apy7d">{{ text.apy7d.toLocaleString(undefined, {maximumFractionDigits: 18}) }}%</div>
+        <div v-else class="apy7d">{{ formatApy(text.apy7d) }}</div>
         </template>
         <template #volume="{ text }">${{ text }}</template>
       </a-table>
@@ -425,6 +426,7 @@ watch(
   display: inline-block;
   padding-left: 8px;
   font-size: 11px;
+  white-space: nowrap;
 }
 
 .apy7d {
